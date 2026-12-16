@@ -1,6 +1,6 @@
 import React from 'react';
 import { DraggableDirection, ToastProps } from '../types';
-import { Default } from '../utils';
+import { cssTransition, Default } from '../utils';
 import { Toast } from './Toast';
 import { defaultProps } from './ToastContainer';
 
@@ -161,6 +161,33 @@ describe('Toast', () => {
     progressBar.isRunning();
   });
 
+  for (const pauseOnFocusLoss of [true, false]) {
+    it(`honors pauseOnFocusLoss=${pauseOnFocusLoss} when the entrance completes after blur`, () => {
+      const transition = cssTransition({ enter: 'test-enter', exit: 'test-exit' });
+      cy.mount(
+        <Toast {...REQUIRED_PROPS} transition={transition} autoClose={5000} pauseOnFocusLoss={pauseOnFocusLoss}>
+          hello
+        </Toast>
+      );
+
+      cy.findByRole('alert')
+        .should('have.class', 'test-enter')
+        .then(([element]) => {
+          element.ownerDocument.defaultView!.dispatchEvent(new Event('blur'));
+          element.dispatchEvent(new Event('animationend'));
+        });
+      cy.findByRole('alert').should('not.have.class', 'test-enter');
+
+      if (pauseOnFocusLoss) {
+        progressBar.isPaused();
+        cy.findByRole('alert').then(([element]) => {
+          element.ownerDocument.defaultView!.dispatchEvent(new Event('focus'));
+        });
+      }
+      progressBar.isRunning();
+    });
+  }
+
   it('does not pause progress bar when pauseOnHover is disabled', () => {
     cy.mount(
       <Toast {...REQUIRED_PROPS} autoClose={5000} pauseOnHover={false}>
@@ -255,7 +282,7 @@ describe('Toast', () => {
   it('call closeToast when autoClose duration exceeded', () => {
     const closeToast = cy.stub().as('closeToast');
     cy.mount(
-      <Toast {...REQUIRED_PROPS} autoClose={200} closeToast={closeToast}>
+      <Toast {...REQUIRED_PROPS} autoClose={200} closeToast={closeToast} pauseOnFocusLoss={false}>
         hello
       </Toast>
     );

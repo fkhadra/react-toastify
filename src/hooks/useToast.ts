@@ -17,6 +17,7 @@ export function useToast(props: ToastProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [preventExitTransition, setPreventExitTransition] = useState(false);
   const toastRef = useRef<HTMLDivElement>(null);
+  const windowHasFocus = useRef(true);
   const drag = useRef<Draggable>({
     start: 0,
     delta: 0,
@@ -46,13 +47,24 @@ export function useToast(props: ToastProps) {
   function bindFocusEvents() {
     if (!document.hasFocus()) pauseToast();
 
-    window.addEventListener('focus', playToast);
-    window.addEventListener('blur', pauseToast);
+    window.addEventListener('focus', onWindowFocus);
+    window.addEventListener('blur', onWindowBlur);
   }
 
   function unbindFocusEvents() {
-    window.removeEventListener('focus', playToast);
-    window.removeEventListener('blur', pauseToast);
+    window.removeEventListener('focus', onWindowFocus);
+    window.removeEventListener('blur', onWindowBlur);
+    windowHasFocus.current = true;
+  }
+
+  function onWindowFocus() {
+    windowHasFocus.current = true;
+    playToast();
+  }
+
+  function onWindowBlur() {
+    windowHasFocus.current = false;
+    pauseToast();
   }
 
   function onDragStart(e: React.PointerEvent<HTMLElement>) {
@@ -97,7 +109,7 @@ export function useToast(props: ToastProps) {
   }
 
   function playToast() {
-    setIsRunning(true);
+    if (windowHasFocus.current) setIsRunning(true);
   }
 
   function pauseToast() {
