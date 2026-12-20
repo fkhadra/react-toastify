@@ -110,7 +110,7 @@ select {
 }
 
 .cta__wrapper {
-    grid-column: span 2;
+  grid-column: span 2;
 }
 
 .btn {
@@ -119,7 +119,9 @@ select {
   padding: 8px 16px;
   margin: 0 15px 0 0;
   background: linear-gradient(100deg, #e96443, #904e95);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12),
+  box-shadow:
+    0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 1px 5px 0 rgba(0, 0, 0, 0.12),
     0 3px 1px -2px rgba(0, 0, 0, 0.2);
   border: none;
   text-transform: capitalize;
@@ -175,6 +177,71 @@ select {
   display: grid;
   grid-template-columns: repeat(3, auto);
   gap: 18px;
+}
+
+.color-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  margin: 0 5px;
+  padding: 4px 6px;
+  border: 1px solid #ac557b;
+  border-radius: 5px;
+}
+
+.color-field input[type='color'] {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.color-field input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-field input[type='color']::-webkit-color-swatch {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.color-field input[type='color']::-moz-color-swatch {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.color-field input[type='text'] {
+  width: 80px;
+  padding: 4px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-family: monospace;
+}
+
+.color-field__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.color-field__clear:hover {
+  background: #ac557b;
 }
 
 @keyframes octocat-wave {

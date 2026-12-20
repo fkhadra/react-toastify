@@ -154,6 +154,12 @@ interface CommonOptions {
   theme?: Theme;
 
   /**
+   * Text color as a hex value (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`).
+   * Falls back to the theme's text color when omitted or invalid.
+   */
+  textColor?: string;
+
+  /**
    * When set to `true` the built-in progress bar won't be rendered at all. Autoclose delay won't have any effect as well
    * This is only used when you want to replace the progress bar with your own.
    *

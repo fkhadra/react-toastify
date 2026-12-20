@@ -34,6 +34,18 @@ describe('without container', () => {
   });
 });
 
+describe('textColor', () => {
+  it('use toast textColor over container textColor', () => {
+    cy.mount(<ToastContainer autoClose={false} textColor="#00ff00" />);
+    toast('container color');
+    toast('toast color', { textColor: '#ff0000' });
+
+    cy.resolveEntranceAnimation();
+    cy.findByText('container color').closest('[role=alert]').should('have.css', 'color', 'rgb(0, 255, 0)');
+    cy.findByText('toast color').closest('[role=alert]').should('have.css', 'color', 'rgb(255, 0, 0)');
+  });
+});
+
 describe('with container', () => {
   beforeEach(() => {
     cy.mount(
