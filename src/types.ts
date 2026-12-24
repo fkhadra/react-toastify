@@ -265,7 +265,7 @@ export interface ToastContainerProps extends CommonOptions, Pick<HTMLAttributes<
   toastClassName?: ToastClassName;
 
   /**
-   * Limit the number of toast displayed at the same time
+   * Limit the number of toast displayed at the same time (0 is the sentinel value where there is no limit)
    */
   limit?: number;
 

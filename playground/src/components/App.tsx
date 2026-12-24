@@ -187,6 +187,8 @@ class App extends React.Component {
                     type="number"
                     name="progress"
                     id="progress"
+                    min="0"
+                    max="1"
                     value={this.state.progress}
                     onChange={this.handleRadioOrSelect}
                   />
@@ -197,6 +199,7 @@ class App extends React.Component {
                     type="number"
                     name="limit"
                     id="limit"
+                    min="0"
                     value={this.state.limit}
                     onChange={this.handleRadioOrSelect}
                   />
