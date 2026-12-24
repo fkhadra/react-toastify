@@ -410,4 +410,40 @@ describe('Toast', () => {
       });
     }
   });
+
+  describe('textColor', () => {
+    for (const theme of ['light', 'dark', 'colored']) {
+      it(`apply text color with ${theme} theme`, () => {
+        cy.mount(
+          <Toast {...REQUIRED_PROPS} theme={theme} textColor="#ff0000">
+            hello
+          </Toast>
+        );
+
+        cy.findByRole('alert').should('have.css', 'color', 'rgb(255, 0, 0)');
+      });
+    }
+
+    for (const textColor of ['red', '#zzz']) {
+      it(`fall back to theme color when value is ${textColor}`, () => {
+        cy.mount(
+          <Toast {...REQUIRED_PROPS} theme="light" textColor={textColor}>
+            hello
+          </Toast>
+        );
+
+        cy.findByRole('alert').should('have.css', 'color', 'rgb(117, 117, 117)');
+      });
+    }
+
+    it('let style override textColor', () => {
+      cy.mount(
+        <Toast {...REQUIRED_PROPS} textColor="#ff0000" style={{ color: 'rgb(0, 0, 255)' }}>
+          hello
+        </Toast>
+      );
+
+      cy.findByRole('alert').should('have.css', 'color', 'rgb(0, 0, 255)');
+    });
+  });
 });

@@ -28,7 +28,8 @@ export interface ToastCodeProps {
   type: string;
   draggable: boolean;
   progress: number;
-  theme: typeof themes[number];
+  theme: (typeof themes)[number];
+  textColor?: string;
 }
 
 export const ToastCode: React.FC<ToastCodeProps> = ({
@@ -41,7 +42,8 @@ export const ToastCode: React.FC<ToastCodeProps> = ({
   type,
   draggable,
   progress,
-  theme
+  theme,
+  textColor
 }) => (
   <div>
     <h3>Toast Emitter</h3>
@@ -82,6 +84,12 @@ export const ToastCode: React.FC<ToastCodeProps> = ({
         <div>
           <span className="code__props">progress</span>
           {`: ${progress}`},
+        </div>
+      )}
+      {textColor && (
+        <div>
+          <span className="code__props">textColor</span>
+          {`: "${textColor}"`},
         </div>
       )}
       <div>{`});`}</div>

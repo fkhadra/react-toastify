@@ -33,7 +33,8 @@ class App extends React.Component {
       progress: '',
       disableAutoClose: false,
       limit: 0,
-      theme: 'light'
+      theme: 'light',
+      textColor: ''
     };
   }
 
@@ -47,12 +48,16 @@ class App extends React.Component {
   // The input yields a string; empty means no controlled progress
   getProgress = () => (this.state.progress ? Number(this.state.progress) : undefined);
 
+  // Empty means fall back to the theme's text color
+  getTextColor = () => this.state.textColor || undefined;
+
   showToast = () => {
     this.toastId =
       this.state.type === 'default'
-        ? toast('🦄 Wow so easy !', { progress: this.getProgress() })
+        ? toast('🦄 Wow so easy !', { progress: this.getProgress(), textColor: this.getTextColor() })
         : toast[this.state.type]('🚀 Wow so easy !', {
-            progress: this.getProgress()
+            progress: this.getProgress(),
+            textColor: this.getTextColor()
           });
   };
 
@@ -72,7 +77,9 @@ class App extends React.Component {
     );
   };
 
-  updateToast = () => toast.update(this.toastId, { progress: this.getProgress() });
+  updateToast = () => toast.update(this.toastId, { progress: this.getProgress(), textColor: this.getTextColor() });
+
+  clearTextColor = () => this.setState({ textColor: '' });
 
   handleAutoCloseDelay = e =>
     this.setState({
@@ -193,13 +200,48 @@ class App extends React.Component {
                 </label>
                 <label htmlFor="limit">
                   Limit
-                  <input
-                    type="number"
-                    name="limit"
-                    id="limit"
-                    value={this.state.limit}
-                    onChange={this.handleRadioOrSelect}
-                  />
+                  <div>
+                    <input
+                      type="number"
+                      name="limit"
+                      id="limit"
+                      value={this.state.limit}
+                      onChange={this.handleRadioOrSelect}
+                    />
+                  </div>
+                </label>
+                <label htmlFor="textColor">
+                  Text color
+                  <span className="color-field">
+                    <input
+                      type="color"
+                      name="textColor"
+                      aria-label="Pick text color"
+                      value={this.state.textColor || '#000000'}
+                      onChange={this.handleRadioOrSelect}
+                    />
+                    <input
+                      type="text"
+                      name="textColor"
+                      id="textColor"
+                      placeholder="theme"
+                      maxLength={9}
+                      spellCheck={false}
+                      value={this.state.textColor}
+                      onChange={this.handleRadioOrSelect}
+                    />
+                    {this.state.textColor && (
+                      <button
+                        type="button"
+                        className="color-field__clear"
+                        onClick={this.clearTextColor}
+                        aria-label="Reset to theme color"
+                        title="Reset to theme color"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </span>
                 </label>
               </div>
               <ul>{this.renderFlags()}</ul>
@@ -210,7 +252,7 @@ class App extends React.Component {
               {...(this.state as unknown as ContainerCodeProps)}
               isDefaultProps={this.isDefaultProps() as boolean}
             />
-            <ToastCode {...(this.state as unknown as ToastCodeProps)} />
+            <ToastCode {...(this.state as unknown as ToastCodeProps)} textColor={this.getTextColor()} />
           </section>
           <div className="cta__wrapper">
             <ul className="container__actions">

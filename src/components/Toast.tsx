@@ -3,7 +3,7 @@ import React, { cloneElement, isValidElement } from 'react';
 
 import { useToast } from '../hooks/useToast';
 import { ToastProps } from '../types';
-import { Default, isFn, renderContent } from '../utils';
+import { Default, isFn, isHexColor, renderContent } from '../utils';
 import { CloseButton } from './CloseButton';
 import { ProgressBar } from './ProgressBar';
 import { getIcon } from './Icons';
@@ -34,7 +34,8 @@ export const Toast: React.FC<ToastProps> = props => {
     isLoading,
     closeOnClick,
     theme,
-    ariaLabel
+    ariaLabel,
+    textColor
   } = props;
   const defaultClassName = cx(
     `${Default.CSS_NAMESPACE}__toast`,
@@ -88,7 +89,7 @@ export const Toast: React.FC<ToastProps> = props => {
         data-in={isIn}
         className={cssClasses}
         {...eventHandlers}
-        style={style}
+        style={isHexColor(textColor) ? { color: textColor, ...style } : style}
         ref={toastRef}
         {...(isIn && { role: role, 'aria-label': ariaLabel })}
       >
