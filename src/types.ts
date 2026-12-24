@@ -41,6 +41,7 @@ export interface ClearWaitingQueueParams {
 }
 
 export type DraggableDirection = 'x' | 'y';
+export type Role = 'alert' | 'status' | 'log';
 
 interface CommonOptions {
   /**
@@ -122,7 +123,7 @@ interface CommonOptions {
    * `Default: alert`
    *  https://www.w3.org/WAI/PF/aria/roles
    */
-  role?: string;
+  role?: Role;
 
   /**
    * Set id to handle multiple container

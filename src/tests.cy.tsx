@@ -2,6 +2,7 @@ import React from 'react';
 import { ToastContainer } from './components';
 import { toast } from './core';
 import { ToastContentProps } from './types';
+import { Role } from './utils';
 
 it('allows to specify the reason when calling closeToast', () => {
   const onCloseFunc = cy.stub().as('onCloseFunc');
@@ -60,7 +61,7 @@ it('focus notification when alt+t is pressed', () => {
   cy.resolveEntranceAnimation();
   cy.findByRole('alert').should('exist');
   cy.get('body').type('{alt+t}');
-  cy.focused().should('have.attr', 'role', 'alert').and('have.attr', 'aria-label', 'notification');
+  cy.focused().should('have.attr', 'role', Role.Alert).and('have.attr', 'aria-label', 'notification');
 });
 
 describe('transition disabled', () => {

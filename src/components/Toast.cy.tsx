@@ -1,6 +1,6 @@
 import React from 'react';
 import { DraggableDirection, ToastProps } from '../types';
-import { Default } from '../utils';
+import { Default, Role } from '../utils';
 import { Toast } from './Toast';
 import { defaultProps } from './ToastContainer';
 
@@ -269,7 +269,7 @@ describe('Toast', () => {
     };
 
     cy.mount(
-      <Toast {...REQUIRED_PROPS} role="status" toastId="foo" style={style}>
+      <Toast {...REQUIRED_PROPS} role={Role.Status} toastId="foo" style={style}>
         hello
       </Toast>
     );
