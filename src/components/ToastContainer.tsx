@@ -5,7 +5,7 @@ import { toast } from '../core';
 import { useToastContainer } from '../hooks';
 import { useIsomorphicLayoutEffect } from '../hooks/useIsomorphicLayoutEffect';
 import { ToastContainerProps, ToastPosition } from '../types';
-import { Default, Direction, isFn, parseClassName } from '../utils';
+import { Default, Direction, isFn, parseClassName, Role } from '../utils';
 import { Toast } from './Toast';
 import { Bounce } from './Transitions';
 
@@ -19,7 +19,7 @@ export const defaultProps: ToastContainerProps = {
   draggable: 'touch',
   draggablePercent: Default.DRAGGABLE_PERCENT as number,
   draggableDirection: Direction.X,
-  role: 'alert',
+  role: Role.Alert,
   theme: 'light',
   'aria-label': 'Notifications Alt+T',
   hotKeys: e => e.altKey && e.code === 'KeyT'

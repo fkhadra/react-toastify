@@ -18,3 +18,9 @@ export const enum Direction {
   X = 'x',
   Y = 'y'
 }
+
+export const enum Role {
+  Alert = 'alert',
+  Status = 'status',
+  Log = 'log'
+}

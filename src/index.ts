@@ -14,6 +14,7 @@ export type {
   ToastClassName,
   ClearWaitingQueueParams,
   DraggableDirection,
+  Role,
   ToastOptions,
   UpdateOptions,
   ToastContainerProps,
