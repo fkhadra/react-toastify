@@ -34,6 +34,32 @@ describe('without container', () => {
   });
 });
 
+describe('changing containerId', () => {
+  it('routes new toasts to the updated container id', () => {
+    function SwitchableContainer() {
+      const [containerId, setContainerId] = React.useState('first');
+
+      return (
+        <>
+          <ToastContainer autoClose={false} containerId={containerId} />
+          <button onClick={() => toast('message for first', { containerId: 'first' })}>show first</button>
+          <button onClick={() => setContainerId('second')}>switch container</button>
+          <button onClick={() => toast('message for second', { containerId: 'second' })}>show second</button>
+        </>
+      );
+    }
+
+    cy.mount(<SwitchableContainer />);
+    cy.findByRole('button', { name: 'show first' }).click();
+    cy.findByText('message for first').should('exist');
+
+    cy.findByRole('button', { name: 'switch container' }).click();
+    cy.findByRole('button', { name: 'show second' }).click();
+    cy.findByText('message for second').should('exist');
+    cy.findByText('message for first').should('not.exist');
+  });
+});
+
 describe('with container', () => {
   beforeEach(() => {
     cy.mount(

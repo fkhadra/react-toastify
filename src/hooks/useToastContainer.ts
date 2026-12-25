@@ -1,9 +1,9 @@
-import { useRef, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { isToastActive, registerContainer } from '../core/store';
 import { Toast, ToastContainerProps, ToastPosition } from '../types';
 
 export function useToastContainer(props: ToastContainerProps) {
-  const { subscribe, getSnapshot, setProps } = useRef(registerContainer(props)).current;
+  const { subscribe, getSnapshot, setProps } = useMemo(() => registerContainer(props), [props.containerId]);
   setProps(props);
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)?.slice();
 
