@@ -169,6 +169,41 @@ describe('with container', () => {
     cy.get('@onCloseTwice').should('have.been.calledOnce');
   });
 
+  it('fires onClose and the removed event exactly once when onClose dismisses the same toast', () => {
+    const events: string[] = [];
+    const onClose = cy
+      .stub()
+      .callsFake(() => {
+        // bounded so that a regression fails the assertion instead of overflowing the stack
+        if (onClose.callCount < 3) toast.dismiss('reentrant');
+      })
+      .as('onCloseReentrant');
+    const unsubscribe = toast.onChange(item => {
+      if (item.id === 'reentrant') events.push(item.status);
+    });
+
+    cy.mount(
+      <>
+        <ToastContainer autoClose={false} />
+        <button
+          onClick={() => {
+            toast('hi', { toastId: 'reentrant', onClose });
+            toast.dismiss('reentrant');
+          }}
+        >
+          reentrant-dismiss
+        </button>
+      </>
+    );
+
+    cy.findByRole('button', { name: 'reentrant-dismiss' }).click();
+    cy.get('@onCloseReentrant').should('have.been.calledOnce');
+    cy.wrap(null).then(() => {
+      unsubscribe();
+      expect(events).to.deep.equal(['added', 'removed']);
+    });
+  });
+
   it('unsubscribe from change event', () => {
     const unsub = toast.onChange(cy.stub().as('onChange'));
     unsub();

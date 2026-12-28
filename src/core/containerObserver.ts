@@ -52,8 +52,9 @@ export function createContainerObserver(
   const markAsRemoved = (v: Toast) => {
     // idempotent — a double-dismiss must not fire onClose / observers twice
     if (!v.isActive) return;
-    v.props?.onClose?.(v.removalReason);
+    // flip the flag before calling onClose — onClose itself may dismiss the same toast
     v.isActive = false;
+    v.props?.onClose?.(v.removalReason);
     // fire synchronously on dismiss — not at exit-animation end (which is deleteToast's job)
     dispatchChanges(toToastItem(v, 'removed'));
   };
